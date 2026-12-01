@@ -10,25 +10,29 @@ This can be done in much the same way you would add a regular bookmark/favourite
 
 The key difference is that, instead of entering a web address (like https://share.ca) in the URL field, you'll enter a line of code, starting with `javascript:`.
 
-Specifically, *this* line of code[^1]:
+Specifically, *this* line of code:
 
 ```js
 javascript:window.open(`${NETLIFY_BASE_URL}/create_popup_form?article_name=${document.title}&link_to_article=${window.location.href}`,"media_logger_form","popup=true");
 ```
 
+> **NOTE**: For security reasons, this code is missing some key information. The "unredacted" code is available in the [Box version of this document](https://shareca.box.com/s/ql3c0u8q233w40odwp1w1vjmp24aflxn).
+
 For a detailed guide on how to do this in different browsers (e.g. Chrome, Firefox, Safari), check out the following article:
 
 [What are Bookmarklets? How to Use JavaScript to Make a Bookmarklet in Chromium and Firefox](https://www.freecodecamp.org/news/what-are-bookmarklets/)
 
-Give your bookmarklet a descriptive, memorable name (like "Add media hit to Salesforce"), and keep it in a place where you'll easily be able to find it in the future, such as your main "bookmarks" bar. 
+Give your bookmarklet a descriptive, memorable name (like "Media Logger"), and put it in a place where you'll easily be able to find it in the future, such as your main "bookmarks" bar. 
 
 ### Step 2: Fill out the form
 
 When you come across an article you'd like to add to Salesforce, click on the bookmarklet you just created.
 
-This will execute the code you pasted earlier, creating a popup form with some pre-filled information.
+This will execute the code you pasted earlier, creating a popup form with some fields already filled out and others waiting for your input. (Fig. 1)
 
-Make sure that the pre-filled data is accurate, and fill in as many of the empty fields as you can.
+Make sure the pre-filled data is accurate, and fill in as many of the empty fields as you can.
+
+![Fig. 1: A screenshot showing an article in "Responsible Investor", next to the Media Logger popup](./images/26-12-01-media-logger-popup-example.png "Fig. 1")
 
 ### Step 3: Check Salesforce for your article
 
@@ -43,5 +47,3 @@ That's it!
 This step is only important for articles from outlets that have a 'paywall'.
 
 In that case, it's very helpful to 'print' a PDF of the article directly from the browser, and upload that file, either to Box or directly to the Media object on Salesforce. (This functionality does not yet exist in the Media Logger app.)
-
-[^1]: For security reasons, this code is missing some key information. The "unredacted" code is available in the [Box version of this document](https://shareca.box.com/s/ql3c0u8q233w40odwp1w1vjmp24aflxn).
